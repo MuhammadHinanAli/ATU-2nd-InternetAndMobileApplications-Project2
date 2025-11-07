@@ -1,0 +1,166 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Mastermind.MainPage"
+             BackgroundColor="SandyBrown">
+
+    <ScrollView>
+        <StackLayout>
+            <Frame BackgroundColor="Sienna" Padding="24" CornerRadius="0">
+                <Label Text="MASTERMIND" HorizontalTextAlignment="Center" TextColor="Black" FontSize="48" FontAttributes="Bold"/>
+            </Frame>
+            <Label Text="WELCOME TO THE GAME" HorizontalTextAlignment="Center" FontSize="Title" TextColor="Black" FontAttributes="Bold" />
+            <Label Text="INSTRUCTIONS: " FontSize="16" TextColor="Black" FontAttributes="Bold"/>
+            <Label Text="1.Press On The Game Board Peg To Start." TextColor="black" FontSize="12" FontAttributes="Bold"/>
+            <Label Text="2.Select and Press The Peg From the GAME BOARD." TextColor="black" FontSize="12" FontAttributes="Bold"/>
+            <Label Text="3.Change Colour From The COLOURS BOARD." TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+            <Label Text="4.Press 'CHECK' to Compare with Colour Pattern As Game. " TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+            <Label Text="5.Win If The Colour Pattern Is Same As The Game." TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+            <Label Text="6.Press Reset to Start Again" TextColor="Black" FontSize="12" FontAttributes="Bold"/>
+
+            <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                <Button x:Name="BtnStart" Text="Start" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" Clicked="BtnStart_Clicked"/>
+                <Label x:Name="Intro" Text= "PRESS ON THE PEG TO START" HorizontalTextAlignment="Center" TextColor="Black" FontSize="15" FontAttributes="Bold" IsVisible="false"/>
+                <Label x:Name="Intro1" Text= "GAME BOARD: " TextColor="Black" FontSize="15" FontAttributes="Bold" IsVisible="false"/>
+
+                <Grid x:Name="GameBoard" WidthRequest="350"
+                     HeightRequest="600" BackgroundColor="Sienna" IsVisible="false">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <BoxView Grid.Row="3" Grid.Column="0" Color="Sienna" HorizontalOptions="Center" VerticalOptions="Center" HeightRequest="50" WidthRequest="50">
+                        <BoxView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                        </BoxView.GestureRecognizers>
+                    </BoxView>
+                    <Button x:Name="BtnGuess1" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="0" Grid.Column="0" Clicked="Button_Clicked" IsVisible="false"/>
+                    <Button x:Name="BtnGuess2" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="0" Grid.Column="1" Clicked="Button_Clicked" IsVisible="false"/>
+                    <Button x:Name="BtnGuess3" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="0" Grid.Column="2" Clicked="Button_Clicked" IsVisible="false"/>
+                    <Button x:Name="BtnGuess4" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="0" Grid.Column="3" Clicked="Button_Clicked" IsVisible="false"/>
+
+                    <Button x:Name="BtnGuess5" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="1" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess6" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="1" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess7" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="1" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess8" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="1" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess9" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="1" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess10" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="2" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess11" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="2" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess12" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="2" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess13" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="2" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess14" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="2" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess15" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="3" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess16" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="3" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess17" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="3" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess18" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="3" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess19" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="3" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess20" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="4" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess21" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="4" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess22" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="4" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess23" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="4" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess24" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="4" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess25" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="5" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess26" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="5" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess27" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="5" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess28" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="5" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess29" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="5" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess30" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="6" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess31" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="6" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess32" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="6" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess33" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="6" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess34" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="6" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess35" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="7" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess36" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="7" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess37" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="7" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess38" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="7" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess39" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="7" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess40" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="8" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess41" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="8" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess42" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="8" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess43" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="8" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess44" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="8" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess45" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="9" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess46" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="9" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess47" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="9" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess48" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="9" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess49" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="9" Grid.Column="4"/>
+                    <Button x:Name="BtnGuess50" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="90" Grid.Column="0" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess51" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="10" Grid.Column="1" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess52" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="10" Grid.Column="2" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess53" CornerRadius="50" BorderWidth="5" BorderColor="Transparent" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="10" Grid.Column="3" Clicked="Button_Clicked"/>
+                    <Button x:Name="BtnGuess54" HeightRequest="50" WidthRequest="50" BackgroundColor="Gray" Grid.Row="10" Grid.Column="4"/>
+                </Grid>
+
+                <Label x:Name="Colour" Text="COLOURS BOARD:" TextColor="Black" FontSize="15" FontAttributes="Bold" IsVisible="FALSE"/>
+
+                <Grid x:Name="ColourBoard" WidthRequest="200" HeightRequest="50" BackgroundColor="Sienna" IsVisible="FALSE">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <BoxView Color="Red" Grid.Row="0" Grid.Column="0" HeightRequest="50" WidthRequest="50" CornerRadius="50">
+                        <BoxView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="ColorGuessBoxView_Tapped"/>
+                        </BoxView.GestureRecognizers>
+                    </BoxView>
+                    <BoxView Color="Green" Grid.Row="0" Grid.Column="1" HeightRequest="50" WidthRequest="50" CornerRadius="50">
+                        <BoxView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="ColorGuessBoxView_Tapped"/>
+                        </BoxView.GestureRecognizers>
+                    </BoxView>
+                    <BoxView Color="Yellow" Grid.Row="0" Grid.Column="2" HeightRequest="50" WidthRequest="50" CornerRadius="50">
+                        <BoxView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="ColorGuessBoxView_Tapped"/>
+                        </BoxView.GestureRecognizers>
+                    </BoxView>
+                    <BoxView Color="Blue" Grid.Row="0" Grid.Column="3" HeightRequest="50" WidthRequest="50" CornerRadius="50">
+                        <BoxView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="ColorGuessBoxView_Tapped"/>
+                        </BoxView.GestureRecognizers>
+                    </BoxView>
+                </Grid>
+
+                <Button x:Name="BtnCheck" Text="Check" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" IsVisible="FALSE" Clicked="BtnCheck_Clicked"/>
+                <Button x:Name="BtnReset" Text="Reset" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" IsVisible="FALSE" Clicked="BtnReset_Clicked"/>
+
+
+            </StackLayout>
+            <!-- <VerticalStackLayout
+            Spacing="25"
+            Padding="30,0"
+            VerticalOptions="Center">
+
+            <Label x:Name="LblFileStuff" Text="" />
+
+            <Button x:Name="BtnReadFile" Text="Read File" HorizontalOptions="Center"
+                    Clicked="BtnReadFile_Clicked" />
+            <Button x:Name="BtnWriteFile" Text="Write File" HorizontalOptions="Center"
+                    Clicked="BtnWriteFile_Clicked"/>
+
+            </VerticalStackLayout> -->
+
+        </StackLayout>
+
+    </ScrollView>
+</ContentPage>
